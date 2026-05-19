@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package course;
+
+service CourseService {
+  rpc CreateCourse (CreateCourseRequest) returns (CourseResponse);
+  rpc GetCourses (Empty) returns (CoursesList);
+  rpc GetCourseById (CourseIdRequest) returns (CourseResponse);
+  rpc UpdateCourse (UpdateCourseRequest) returns (CourseResponse);
+}
+
+message Empty {}
+
+message CreateCourseRequest {
+  string title = 1;
+  string description = 2;
+  string instructor = 3;
+}
+
+message UpdateCourseRequest {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+  string instructor = 4;
+}
+
+message CourseIdRequest {
+  int32 id = 1;
+}
+
+message CourseResponse {
+  bool success = 1;
+  string message = 2;
+  Course course = 3;
+}
+
+message CoursesList {
+  bool success = 1;
+  string message = 2;
+  repeated Course courses = 3;
+}
+
+message Course {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+  string instructor = 4;
+  string created_at = 5;
+}
